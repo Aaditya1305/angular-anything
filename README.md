@@ -98,7 +98,7 @@ Want to see it fail and pass first? The [sample apps](https://github.com/erkamya
 </p>
 
 1. **Find the cases.** Your agent learns the original's framework and Angular from their own docs and code, asks you for the content and test data it needs ([porting guide](https://github.com/erkamyaman/angular-anything/blob/main/docs/porting.md)), then reads the app and writes down what users do, as short [cases](https://github.com/erkamyaman/angular-anything/blob/main/cases/fixture/add-task/case.json). You can add your own.
-2. **Record** the original, whatever it is written in (React, Vue, AngularJS, Blazor WebAssembly and others). `record` runs each case twice and locks what happened.
+2. **Record** the original, whatever it is written in (React, Vue, Svelte, AngularJS, Blazor WebAssembly and others). `record` runs each case twice and locks what happened.
 3. **Port.** Your agent rewrites the app in Angular.
 4. **Gate** the port. It replays every case and fails on any difference.
 

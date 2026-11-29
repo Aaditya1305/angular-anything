@@ -2,6 +2,7 @@ packages:
   - fixtures/react
   - fixtures/vue
   - fixtures/angularjs
+  - fixtures/svelte
   - fixtures/angular
   - trials/todomvc/angular
   - trials/sonner/react

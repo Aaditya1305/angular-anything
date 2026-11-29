@@ -60,6 +60,7 @@ type Instrumented = {
   __aaFrame(): Promise<void>;
   angular?: AngularJs;
   Blazor?: { start?: unknown };
+  __svelte?: { v?: unknown };
 };
 
 export function initPage(): void {
@@ -530,6 +531,8 @@ export function capturePage(): PageCapture {
   const blazor = typeof page.Blazor?.start === 'function';
   const blazorProperty = (property: string) =>
     blazor && (property === '--blazor-load-percentage' || property === '--blazor-load-percentage-text');
+  const svelte = page.__svelte?.v instanceof Set;
+  const svelteClass = /^svelte-[a-z0-9]+$/;
   const blazorAttribute = (name: string, value: string) => blazor && value === '' && /^(?:_bl_\d+|b-[a-z0-9]{10})$/.test(name);
   const angularjsClass =
     /^ng-(scope|isolate-scope|binding|pristine|dirty|touched|untouched|valid|invalid|pending|empty|not-empty|submitted|(valid|invalid)-.+)$/;
@@ -862,7 +865,9 @@ export function capturePage(): PageCapture {
       let value = el.getAttribute(name)!;
       if (blazorAttribute(name, value)) continue;
       if (name === 'class') {
-        const tokens = value.split(/\s+/).filter((token) => token && !(injector && angularjsClass.test(token)));
+        const tokens = value
+          .split(/\s+/)
+          .filter((token) => token && !(injector && angularjsClass.test(token)) && !(svelte && svelteClass.test(token)));
         if (tokens.length === 0) continue;
         value = [...new Set(tokens)].sort().join(' ');
       } else if (name === 'style') {

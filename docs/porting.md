@@ -58,17 +58,17 @@ Before porting, write `MAPPING.md` next to the port: one row per concept the ori
 
 | Original | Angular | Watch for |
 |---|---|---|
-| React `useState`, Vue `ref`, Blazor field plus `StateHasChanged` | `signal()` | when the DOM updates after the change |
-| React `useMemo`, Vue `computed`, Blazor computed property | `computed()` | |
-| React `useEffect`, Vue `watch`, Blazor `OnAfterRenderAsync` | `effect()`, `afterRenderEffect()` | timing relative to rendering |
-| props, Vue props, Blazor `[Parameter]` | `input()` | |
-| callbacks, Vue `emit`, Blazor `EventCallback` | `output()` | |
-| two-way binding, Vue `v-model`, Blazor `@bind` | `model()`, or a value binding and an input listener | on which event the value is committed (`input` or `change`) |
+| React `useState`, Vue `ref`, Svelte `$state`, Blazor field plus `StateHasChanged` | `signal()` | when the DOM updates after the change |
+| React `useMemo`, Vue `computed`, Svelte `$derived`, Blazor computed property | `computed()` | |
+| React `useEffect`, Vue `watch`, Svelte `$effect`, Blazor `OnAfterRenderAsync` | `effect()`, `afterRenderEffect()` | timing relative to rendering |
+| props, Vue props, Svelte `$props`, Blazor `[Parameter]` | `input()` | |
+| callbacks, Vue `emit`, Svelte callback props, Blazor `EventCallback` | `output()` | |
+| two-way binding, Vue `v-model`, Svelte `bind:`, Blazor `@bind` | `model()`, or a value binding and an input listener | on which event the value is committed (`input` or `change`) |
 | context, provide/inject, Blazor `[CascadingParameter]` and DI | `inject()` and providers | |
-| scoped CSS, CSS modules, Blazor CSS isolation | global styles or `ViewEncapsulation.None` | the gate compares attributes, so `_ngcontent-*` differ |
+| scoped CSS, CSS modules, Svelte `<style>`, Blazor CSS isolation | global styles or `ViewEncapsulation.None` | the gate compares attributes, so `_ngcontent-*` differ |
 
 Keep the behaviour of the original where Angular guidance and the original disagree: the gate decides. Note each such place in `MAPPING.md` and tell the user.
 
 ## 6. Port and gate
 
-Go on with "Porting workflow" in llms.txt: write cases, `record`, port, `gate`. When the gate fails only on attributes, comments or custom properties that the original's framework adds by itself, do not mask them: tell the user and open an issue at https://github.com/erkamyaman/angular-anything/issues with the framework, its version and the marks, so the tool can learn to drop them where that framework is proven, as it does for Vue, Angular, AngularJS and Blazor.
+Go on with "Porting workflow" in llms.txt: write cases, `record`, port, `gate`. When the gate fails only on attributes, comments or custom properties that the original's framework adds by itself, do not mask them: tell the user and open an issue at https://github.com/erkamyaman/angular-anything/issues with the framework, its version and the marks, so the tool can learn to drop them where that framework is proven, as it does for Vue, Svelte, Angular, AngularJS and Blazor.

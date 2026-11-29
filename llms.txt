@@ -1,6 +1,6 @@
 # Angular Anything
 
-> Move a web app or library to modern Angular with agents, whatever it is written in (React, Vue, AngularJS, Blazor WebAssembly and others), and prove it still behaves the same. The tool records the original in Chromium and fails the Angular port on any difference it compares. It does not write the port: your agent does.
+> Move a web app or library to modern Angular with agents, whatever it is written in (React, Vue, Svelte, AngularJS, Blazor WebAssembly and others), and prove it still behaves the same. The tool records the original in Chromium and fails the Angular port on any difference it compares. It does not write the port: your agent does.
 
 Status: early. Tested on macOS only. Read https://github.com/erkamyaman/angular-anything/blob/main/docs/reference.md before relying on it.
 
