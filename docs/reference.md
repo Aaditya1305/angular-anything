@@ -360,11 +360,11 @@ The sources are `react`, `vue` and `angularjs`. The seeded bugs are `double-even
 - A pnpm workspace with one install for the tool, the fixtures and the trial packages.
 - `src/`, the CLI and the verifier. `doctor`, `record`, `replay`, `gate` and `drift` work.
 - `test/`, the unit tests and end-to-end tests that drive the CLI against small pages.
-- `fixtures/react`, `fixtures/vue` and `fixtures/angularjs`, the Tasks fixture written three times as an original, and `fixtures/angular`, its Angular port. The port misbehaves on purpose when the URL has `?bug=<name>`.
+- `fixtures/react`, `fixtures/vue`, `fixtures/angularjs` and `fixtures/blazor`, the Tasks fixture written four times as an original, and `fixtures/angular`, its Angular port. The port misbehaves on purpose when the URL has `?bug=<name>`.
 - `fixtures/shared/fixture.css`, the one stylesheet that all four load.
 - `fixtures/server.ts`, which serves the built fixtures and the mock API. `record` asks that API, `gate` and `replay` do not (see "The network tape").
 - `cases/fixture`, nineteen cases for the Tasks fixture.
-- `recordings/react`, `recordings/vue` and `recordings/angularjs`, the locked recordings of the three originals.
+- `recordings/react`, `recordings/vue`, `recordings/angularjs` and `recordings/blazor`, the locked recordings of the four originals.
 - `trials/todomvc` and `trials/sonner`, the two trial ports (an original and its Angular port each), with `cases/todomvc`, `cases/sonner`, `recordings/todomvc-react` and `recordings/sonner-react`.
 
 ## Notes

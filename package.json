@@ -1,6 +1,6 @@
 {
   "name": "angular-anything",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Move your app or library to Angular with agents, and prove it still behaves the same.",
   "license": "MIT",
   "repository": {
@@ -31,7 +31,7 @@
     "playwright": "1.65.1"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "typescript": "~7.0.0"
   }
 }

@@ -73,7 +73,7 @@ Move your app or library to Angular with agents, and prove it still behaves the 
 Paste this into your coding agent:
 
 ```text
-Read https://raw.githubusercontent.com/erkamyaman/angular-anything/main/llms.txt, install Angular Anything, record this app, port it to Angular, and keep fixing the port until the gate passes.
+Read https://raw.githubusercontent.com/erkamyaman/angular-anything/main/llms.txt, install Angular Anything, record this app, port it to Angular, and keep fixing the port until the gate passes. Ask me for any content or test data you need.
 ```
 
 Or install it yourself (Node 24 or newer):
