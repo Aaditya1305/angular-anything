@@ -74,8 +74,29 @@ const targetProblem = (value: unknown): string | undefined => {
 };
 const isSize = (value: unknown) => Number.isInteger(value) && (value as number) > 0;
 
+const STEP_KEYS: Record<string, string[]> = {
+  goto: ['action', 'path'],
+  click: ['action', 'target'],
+  dblclick: ['action', 'target'],
+  hover: ['action', 'target'],
+  check: ['action', 'target'],
+  uncheck: ['action', 'target'],
+  fill: ['action', 'target', 'value'],
+  press: ['action', 'target', 'key'],
+  select: ['action', 'target', 'option'],
+  reload: ['action'],
+  advance: ['action', 'frames'],
+};
+
 function stepProblem(step: unknown): string | undefined {
   if (!isObject(step)) return 'is not an object';
+  const keys = typeof step.action === 'string' && Object.hasOwn(STEP_KEYS, step.action) ? STEP_KEYS[step.action] : undefined;
+  if (keys && !(step.action === 'advance' && 'ms' in step)) {
+    const unknown = Object.keys(step).find((key) => !keys.includes(key));
+    if (unknown !== undefined) {
+      return `has the key ${JSON.stringify(unknown)}, which ${step.action} does not take: ${step.action} takes ${keys.join(', ')}`;
+    }
+  }
   switch (step.action) {
     case 'goto':
       if (!isText(step.path) || !step.path.startsWith('/')) return 'needs a "path" that starts with /';
