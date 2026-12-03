@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- An unknown command is named (`unknown command "recrod", did you mean "record"?`) before the usage and still exits 2. `--help` and `-h` after `doctor`, `record`, `replay`, `gate` or `drift` print the usage on stdout and exit 0, and no longer remove `reports/<source>` (#17 by @abedinm).
+
 ## 0.3.1 (2026-12-02)
 
 - A refused target now says what is wrong with it: an unknown key, a missing `role`, an empty `name`, an `index` below 1, or a problem inside `within` (#49 by @RajGahoi, also proposed in #51 by @badrisatyam1-ctrl).
