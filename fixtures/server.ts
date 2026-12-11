@@ -118,7 +118,13 @@ export async function startAngularFixture() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const names = Object.keys(ports) as Name[];
-  const { only } = parseArgs({ options: { only: { type: 'string' } } }).values;
+  let only: string | undefined;
+  try {
+    ({ only } = parseArgs({ options: { only: { type: 'string' } } }).values);
+  } catch (error) {
+    console.error(`${(error as Error).message}\nUsage: pnpm fixtures:serve [--only <name>] (${names.join(', ')})`);
+    process.exit(2);
+  }
   const selected = only === undefined ? names : names.filter((name) => name === only);
   if (selected.length === 0) {
     console.error(`Unknown fixture "${only}". Use one of: ${names.join(', ')}.`);

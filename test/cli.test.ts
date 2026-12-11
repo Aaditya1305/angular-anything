@@ -8,8 +8,21 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const cli = fileURLToPath(new URL('../src/cli.ts', import.meta.url));
+const fixtureServer = fileURLToPath(new URL('../fixtures/server.ts', import.meta.url));
 
 const run = (cwd: string, ...args: string[]) => spawnSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8' });
+
+test('invalid fixture server options print usage without a stack trace', () => {
+  for (const args of [['--olny', 'svelte4'], ['--only']]) {
+    const result = spawnSync(process.execPath, [fixtureServer, ...args], { cwd: tmpdir(), encoding: 'utf8' });
+    assert.equal(result.status, 2, result.stdout + result.stderr);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, /^(Unknown option|Option .* argument)/);
+    assert.match(result.stderr, /^Usage: pnpm fixtures:serve \[--only <name>\]/m);
+    assert.match(result.stderr, /react, vue, angularjs, angular, stub, blazor, svelte, svelte4/);
+    assert.doesNotMatch(result.stderr, /\n\s+at /);
+  }
+});
 
 test('the version flags print the package version and exit 0', () => {
   const { name, version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
