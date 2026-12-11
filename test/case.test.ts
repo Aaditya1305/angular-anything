@@ -63,6 +63,7 @@ test('a broken case is rejected with the reason', () => {
     [(data) => delete data.viewport, /"viewport" needs a "width" and a "height"/],
     [(data) => (data.viewport.width = 0), /"viewport" needs a "width" and a "height"/],
     [(data) => (data.steps = []), /"steps" must hold at least one step/],
+    [(data) => (data.steps = data.steps[0]), /"steps" must be a list of steps/],
     [(data) => data.steps.shift(), /step 1 must be a "goto"/],
     [(data) => (data.steps[0].path = 'index.html'), /step 1 needs a "path" that starts with \//],
     [(data) => (data.steps[0].path = '//example.com/'), /step 1 needs a "path" that starts with \/ and stays on the page/],

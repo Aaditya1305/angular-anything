@@ -151,7 +151,8 @@ export function parseCase(text: string, id: string): Case {
   if (!isObject(data.viewport) || !isSize(data.viewport.width) || !isSize(data.viewport.height)) {
     throw new Error('"viewport" needs a "width" and a "height" in whole pixels');
   }
-  if (!Array.isArray(data.steps) || data.steps.length === 0) throw new Error('"steps" must hold at least one step');
+  if (!Array.isArray(data.steps)) throw new Error('"steps" must be a list of steps, such as [{ "action": "goto", "path": "/" }]');
+  if (data.steps.length === 0) throw new Error('"steps" must hold at least one step');
   data.steps.forEach((step, index) => {
     const problem = stepProblem(step);
     if (problem) throw new Error(`step ${index + 1} ${problem}`);
