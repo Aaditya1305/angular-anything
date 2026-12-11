@@ -13,6 +13,7 @@ const usage = `Usage: angular-anything <command>
 
 Options:
   -v, --version                                        Print the installed package version
+  -h, --help                                           Print this usage (also after a command)
 
 Commands:
   doctor                                               Check Node, Playwright and Chromium
