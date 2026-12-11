@@ -465,6 +465,20 @@ test('a recording is replayed only for the suite, source and case it was made fo
   }
 });
 
+test('replay explains a missing recording in both report modes', async () => {
+  const source = 'not-recorded';
+  const directory = join(root, 'recordings', source, 'save');
+  const expected = `cannot replay against the recording: recordings/${source}/save has no recording.json: record the case first`;
+  for (const redact of [false, true]) {
+    if (redact) await mkdir(directory, { recursive: true });
+    const result = await run('replay', 'tiny', '--source', source, '--url', port, ...(redact ? ['--redact'] : []));
+    assert.equal(result.status, 1, result.output);
+    assert.ok(result.output.includes(`error: ${expected}`), result.output);
+    const report = JSON.parse(await readFile(join(root, 'reports', source, 'report.json'), 'utf8'));
+    assert.equal(report.cases[0].error, expected);
+  }
+});
+
 test('gate fails when a recording of the suite has no case any more', async () => {
   const orphan = join(root, 'recordings', 'original', 'removed');
   await cp(recorded(), orphan, { recursive: true });
