@@ -140,7 +140,9 @@ test('a target that is not one element names how many it matched, and so does it
   assert.equal(many.error, 'step 2 (check checkbox): the target matches 2 elements, the checkbox elements here: 2 without a name'
     + '; add a "name", an "index" from 1 or a "within" target');
   const past = await run({ action: 'check', target: { role: 'checkbox', index: 3 } });
-  assert.equal(past.error, 'step 2 (check checkbox #3): the target matches 2 elements, so there is no #3');
+  assert.equal(past.error, 'step 2 (check checkbox #3): the target matches 2 elements, so there is no #3; the checkbox elements here: 2 without a name');
+  const pastOne = await runOn('/buttons', { action: 'click', target: { role: 'button', name: 'Save', index: 2 } });
+  assert.equal(pastOne.error, 'step 2 (click button "Save" #2): the target matches 1 element, so there is no #2; the button elements here: "Save", "Delete", "Cancel"');
   const outer = await run({ action: 'check', target: { role: 'checkbox', within: { role: 'listitem' } } });
   assert.equal(outer.error, 'step 2 (check checkbox in listitem): the container listitem matches 2 elements, the listitem elements here: 2 without a name'
     + '; add a "name", an "index" from 1 or a "within" target');
