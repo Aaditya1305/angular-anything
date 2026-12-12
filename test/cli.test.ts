@@ -44,6 +44,7 @@ test('--help and -h after a command print the usage on stdout and exit 0', () =>
     ['gate', '--help'],
     ['record', '-h'],
     ['doctor', '--help'],
+    ['doctor', '-h'],
     ['replay', 'tiny', '--help'],
     ['drift', '--source', 'react', '-h'],
   ]) {
@@ -53,6 +54,15 @@ test('--help and -h after a command print the usage on stdout and exit 0', () =>
     assert.equal(result.stderr, '');
   }
   assert.equal(run(tmpdir(), 'nope', '--help').status, 2, 'an unknown command is still unknown');
+});
+
+test('doctor rejects extra arguments before running checks', () => {
+  for (const arg of ['--fix', 'chromium']) {
+    const result = run(tmpdir(), 'doctor', arg);
+    assert.equal(result.status, 2, result.stdout + result.stderr);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, /^doctor takes no arguments\n\nUsage: angular-anything <command>/);
+  }
 });
 
 test('asking for help leaves the report of an earlier run in place', async () => {

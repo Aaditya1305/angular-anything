@@ -39,7 +39,7 @@ The port is a normal Angular project made with the Angular CLI (`ng new`). The t
     aa replay <suite> --source <name> --url <port-url> [--original-url <original-url>] [--redact] [--case <id>]...
     aa drift <suite> --source <name> --url <port-url> --original-url <original-url> [--case <id>]...
 
-- `doctor` checks Node, Playwright and Chromium.
+- `doctor` checks Node, Playwright and Chromium. It takes no arguments and exits 2 on an invalid command line.
 - `record` runs each case twice against the original and writes `recordings/<source>`.
 - `gate` checks the lock, replays every case against the port and writes `reports/<source>`.
 - `replay` is `gate` without the lock check. It takes no `--original-source` or `--port-source`.

@@ -128,7 +128,12 @@ const wantsHelp = commands.includes(command) && args.slice(0, args.indexOf('--')
 if (wantsHelp) console.log(usage);
 else switch (command) {
   case 'doctor':
-    process.exitCode = await doctor();
+    if (args.length > 0) {
+      console.error(`doctor takes no arguments\n\n${usage}`);
+      process.exitCode = 2;
+    } else {
+      process.exitCode = await doctor();
+    }
     break;
   case 'record':
   case 'replay':
