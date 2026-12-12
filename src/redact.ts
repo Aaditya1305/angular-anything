@@ -3,6 +3,7 @@ import type { Layer } from './compare.ts';
 import { sha256 } from './lock.ts';
 import { parsePath } from './path.ts';
 import type { Token } from './path.ts';
+import { missingRecordingMessage } from './report.ts';
 import type { Located, Report } from './report.ts';
 import { kindOf } from './value.ts';
 
@@ -120,7 +121,9 @@ export function redactReport(report: Report): Report {
   copy.url = origin(copy.url);
   if (copy.original !== null) copy.original = origin(copy.original);
   for (const item of copy.cases) {
-    if (item.error !== undefined) item.error = redactError(item.error);
+    if (item.error !== undefined && item.error !== missingRecordingMessage(copy.source, item.id)) {
+      item.error = redactError(item.error);
+    }
     for (const step of item.steps) {
       step.reads = step.reads.map(hidden);
       step.convention = step.convention.map((name) => (KEPT.has(name) ? name : mark(name)));

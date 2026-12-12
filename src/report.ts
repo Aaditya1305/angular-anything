@@ -6,10 +6,12 @@ import type { LiteralCheck } from './literals.ts';
 import { sha256 } from './lock.ts';
 import type { Unread } from './page.ts';
 import { collapseIndices, keyPath } from './path.ts';
-import { stepFile } from './record.ts';
+import { RECORDING_FILE, stepFile } from './record.ts';
 import { isObject, kindOf } from './value.ts';
 
 export const REPORT_FORMAT = 'angular-anything/report@1';
+export const missingRecordingMessage = (source: string, id: string) =>
+  `cannot replay against the recording: recordings/${source}/${id} has no ${RECORDING_FILE}: record the case first`;
 const KEPT_DIFFERENCES = 10;
 const LISTED_GROUPS = 20;
 const CONTEXT = 16;
