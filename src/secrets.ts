@@ -322,6 +322,7 @@ const ACCEPT_KEYS = ['layer', 'path', 'kind', 'reason'];
 
 export function parseAccept(value: unknown): Accept[] {
   if (!Array.isArray(value)) throw new Error('"accept" must be a list of { "layer", "path", "kind", "reason" }');
+  const seen = new Set<string>();
   return value.map((entry, at) => {
     const where = `accept entry ${at + 1}`;
     if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) throw new Error(`${where} is not an object`);
@@ -331,12 +332,16 @@ export function parseAccept(value: unknown): Accept[] {
     if (!(ACCEPT_LAYERS as readonly unknown[]).includes(layer)) throw new Error(`${where} needs a "layer" of ${ACCEPT_LAYERS.join(', ')}`);
     if (!(KINDS as readonly unknown[]).includes(kind)) throw new Error(`${where} needs a "kind" of ${KINDS.join(', ')}`);
     if (typeof path !== 'string') throw new Error(`${where} needs a "path" that is a string`);
+    let tokens: ReturnType<typeof parsePath>;
     try {
-      parsePath(path);
+      tokens = parsePath(path);
     } catch (error) {
       throw new Error(`${where}: ${(error as Error).message}`);
     }
-    if (typeof reason !== 'string' || reason === '') throw new Error(`${where} needs a "reason"`);
+    if (typeof reason !== 'string' || reason.trim() === '') throw new Error(`${where} needs a "reason"`);
+    const id = `${layer} ${kind} ${matcher(tokens).canonical}`;
+    if (seen.has(id)) throw new Error(`${where} is listed twice: ${id}`);
+    seen.add(id);
     return entry as Accept;
   });
 }
