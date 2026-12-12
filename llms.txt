@@ -35,9 +35,9 @@ The port is a normal Angular project made with the Angular CLI (`ng new`). The t
 
     aa doctor
     aa record <suite> --source <name> --url <original-url>
-    aa gate <suite> --source <name> --url <port-url> [--original-url <original-url>] [--redact] [--original-source <dir> --port-source <dir>]
-    aa replay <suite> --source <name> --url <port-url> [--original-url <original-url>] [--redact]
-    aa drift <suite> --source <name> --url <port-url> --original-url <original-url>
+    aa gate <suite> --source <name> --url <port-url> [--original-url <original-url>] [--redact] [--case <id>]... [--original-source <dir> --port-source <dir>]
+    aa replay <suite> --source <name> --url <port-url> [--original-url <original-url>] [--redact] [--case <id>]...
+    aa drift <suite> --source <name> --url <port-url> --original-url <original-url> [--case <id>]...
 
 - `doctor` checks Node, Playwright and Chromium.
 - `record` runs each case twice against the original and writes `recordings/<source>`.
