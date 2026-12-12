@@ -153,7 +153,8 @@ export function parseCase(text: string, id: string): Case {
   }
   const viewportKey = Object.keys(data.viewport).find((name) => name !== 'width' && name !== 'height');
   if (viewportKey !== undefined) throw new Error(`"viewport" has the key ${JSON.stringify(viewportKey)}, a viewport has width, height`);
-  if (!Array.isArray(data.steps) || data.steps.length === 0) throw new Error('"steps" must hold at least one step');
+  if (!Array.isArray(data.steps)) throw new Error('"steps" must be a list of steps, such as [{ "action": "goto", "path": "/" }]');
+  if (data.steps.length === 0) throw new Error('"steps" must hold at least one step');
   data.steps.forEach((step, index) => {
     const problem = stepProblem(step);
     if (problem) throw new Error(`step ${index + 1} ${problem}`);

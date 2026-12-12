@@ -19,7 +19,12 @@ export function parseMeasured(value: unknown): Measured[] {
     const { layer, path } = entry as { layer: unknown; path: unknown };
     if (layer !== 'style' && layer !== 'dom') throw new Error(`${where} needs a "layer" of style, dom`);
     if (typeof path !== 'string') throw new Error(`${where} needs a "path" that is a string`);
-    const tokens = parsePath(path);
+    let tokens: ReturnType<typeof parsePath>;
+    try {
+      tokens = parsePath(path);
+    } catch (error) {
+      throw new Error(`${where}: ${(error as Error).message}`, { cause: error });
+    }
     const [group, name] = tokens.slice(-2);
     const named = (token: typeof group) => typeof token === 'object' && 'key' in token;
     if (tokens.length < 3 || !named(name) || !named(group) || (group as { key: string }).key !== GROUP[layer]) {

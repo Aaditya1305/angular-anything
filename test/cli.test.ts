@@ -8,8 +8,21 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const cli = fileURLToPath(new URL('../src/cli.ts', import.meta.url));
+const fixtureServer = fileURLToPath(new URL('../fixtures/server.ts', import.meta.url));
 
 const run = (cwd: string, ...args: string[]) => spawnSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8' });
+
+test('invalid fixture server options print usage without a stack trace', () => {
+  for (const args of [['--olny', 'svelte4'], ['--only']]) {
+    const result = spawnSync(process.execPath, [fixtureServer, ...args], { cwd: tmpdir(), encoding: 'utf8' });
+    assert.equal(result.status, 2, result.stdout + result.stderr);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, /^(Unknown option|Option .* argument)/);
+    assert.match(result.stderr, /^Usage: pnpm fixtures:serve \[--only <name>\]/m);
+    assert.match(result.stderr, /react, vue, angularjs, angular, stub, blazor, svelte, svelte4/);
+    assert.doesNotMatch(result.stderr, /\n\s+at /);
+  }
+});
 
 test('the version flags print the package version and exit 0', () => {
   const { name, version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -39,20 +52,33 @@ test('an unknown command that is a letter or two off a known one suggests it', (
   assert.ok(far.stderr.startsWith('unknown command "build"\n\nUsage: '), far.stderr);
 });
 
-test('--help and -h after a command print the usage on stdout and exit 0', () => {
+test('--help and -h print the usage on stdout and exit 0', () => {
   for (const args of [
+    ['--help'],
+    ['-h'],
     ['gate', '--help'],
     ['record', '-h'],
     ['doctor', '--help'],
+    ['doctor', '-h'],
     ['replay', 'tiny', '--help'],
     ['drift', '--source', 'react', '-h'],
   ]) {
     const result = run(tmpdir(), ...args);
     assert.equal(result.status, 0, `${args.join(' ')}\n${result.stderr}`);
     assert.match(result.stdout, /^Usage: angular-anything <command>/);
+    assert.match(result.stdout, /^  -h, --help\s+Print this usage/m);
     assert.equal(result.stderr, '');
   }
   assert.equal(run(tmpdir(), 'nope', '--help').status, 2, 'an unknown command is still unknown');
+});
+
+test('doctor rejects extra arguments before running checks', () => {
+  for (const arg of ['--fix', 'chromium']) {
+    const result = run(tmpdir(), 'doctor', arg);
+    assert.equal(result.status, 2, result.stdout + result.stderr);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, /^doctor takes no arguments\n\nUsage: angular-anything <command>/);
+  }
 });
 
 test('asking for help leaves the report of an earlier run in place', async () => {

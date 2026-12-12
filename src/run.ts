@@ -618,7 +618,9 @@ async function locate(page: Page, target: Target, label: string): Promise<Locato
     if (count !== 1) throw new Error(`${label} matches ${count} elements, ${await present(scope, role)}; add a "name", an "index" from 1 or a "within" target`);
     return matches;
   }
-  if (count < target.index) throw new Error(`${label} matches ${count} elements, so there is no #${target.index}`);
+  if (count < target.index) {
+    throw new Error(`${label} matches ${count} ${count === 1 ? 'element' : 'elements'}, so there is no #${target.index}; ${await present(scope, role)}`);
+  }
   return matches.nth(target.index - 1);
 }
 

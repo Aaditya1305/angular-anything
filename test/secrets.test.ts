@@ -277,6 +277,8 @@ test('an accepted entry is one layer, path and kind, with * for any index', () =
 test('the accept list of a case needs a layer, a path, a kind and a reason, and nothing accepts everything', () => {
   const good = { layer: 'tape', path: '[*].answer.body.token', kind: 'named-value', reason: 'a made-up value' };
   assert.deepEqual(parseAccept([good]), [good]);
+  const anotherKind = { ...good, kind: 'credential' };
+  assert.deepEqual(parseAccept([good, anotherKind]), [good, anotherKind]);
   const refused: [unknown, RegExp][] = [
     ['all', /"accept" must be a list/],
     [['all'], /accept entry 1 is not an object/],
@@ -286,7 +288,9 @@ test('the accept list of a case needs a layer, a path, a kind and a reason, and 
     [[{ ...good, path: 3 }], /accept entry 1 needs a "path"/],
     [[{ ...good, path: '*' }], /accept entry 1: .*is not a path/],
     [[{ ...good, reason: '' }], /accept entry 1 needs a "reason"/],
+    [[{ ...good, reason: ' \t\n' }], /accept entry 1 needs a "reason"/],
     [[{ ...good, reason: undefined }], /accept entry 1 needs a "reason"/],
+    [[good, { ...good, path: '[*].answer.body["token"]' }], /accept entry 2 is listed twice/],
   ];
   for (const [list, message] of refused) assert.throws(() => parseAccept(list), message, JSON.stringify(list));
   const testCase = {

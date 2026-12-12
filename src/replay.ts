@@ -12,7 +12,7 @@ import { compile, maskObservations, normalize, placeholdersOutside } from './noi
 import { redactReport, redactStep } from './redact.ts';
 import { RECORDING_FILE, RECORDING_FORMAT, stepFile, TAPE_FILE, toJson, versions } from './record.ts';
 import type { Options, Recording } from './record.ts';
-import { distinct, finish, locate, REPORT_FORMAT, stepReport, summarize } from './report.ts';
+import { distinct, finish, locate, missingRecordingMessage, REPORT_FORMAT, stepReport, summarize } from './report.ts';
 import type { CaseReport, DriftState, Found, Report, StepReport } from './report.ts';
 import { launchBrowser, runCase } from './run.ts';
 import { maskedOutside, readNotes } from './tape.ts';
@@ -114,7 +114,14 @@ export async function replay(options: Replaying): Promise<number> {
           }
           item.root = (await readJson<{ root: string }>(recorded, LOCK_FILE)).root;
         }
-        const recording = await readJson<Recording>(recorded, RECORDING_FILE);
+        const recording = await readJson<Recording>(recorded, RECORDING_FILE).catch((error: NodeJS.ErrnoException) => {
+          if (error.code !== 'ENOENT') throw error;
+          return undefined;
+        });
+        if (recording === undefined) {
+          item.error = missingRecordingMessage(source, testCase.id);
+          continue;
+        }
         if (typeof recording !== 'object' || recording === null) {
           throw new Error('it is not a recording object, so it has to be recorded again');
         }

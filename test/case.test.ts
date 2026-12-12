@@ -65,6 +65,7 @@ test('a broken case is rejected with the reason', () => {
     [(data) => (data.viewport.deviceScaleFactor = 2), /"viewport" has the key "deviceScaleFactor", a viewport has width, height/],
     [(data) => (data.viewport.isMobile = true), /"viewport" has the key "isMobile", a viewport has width, height/],
     [(data) => (data.steps = []), /"steps" must hold at least one step/],
+    [(data) => (data.steps = data.steps[0]), /"steps" must be a list of steps/],
     [(data) => data.steps.shift(), /step 1 must be a "goto"/],
     [(data) => (data.steps[0].path = 'index.html'), /step 1 needs a "path" that starts with \//],
     [(data) => (data.steps[0].path = '//example.com/'), /step 1 needs a "path" that starts with \/ and stays on the page/],

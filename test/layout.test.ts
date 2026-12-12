@@ -80,6 +80,10 @@ test('a measured entry that matches is reported as matched, and the input is lef
 
 test('a measured list names one property of an element', () => {
   assert.deepEqual(parseMeasured(listed), listed);
+  assert.throws(
+    () => parseMeasured([listed[0], { layer: 'style', path: '/main' }]),
+    /measured entry 2: "\/main" is not a path: a name is expected before "\/" at position 1/,
+  );
   for (const bad of [
     {},
     [{ layer: 'events', path: 'html[1].style.height' }],
